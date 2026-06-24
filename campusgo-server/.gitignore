@@ -1,0 +1,13 @@
+target/
+apache-maven-*-bin.zip
+src/main/resources/application-dev.yml
+
+.mvn/wrapper/dists/
+.mvn/wrapper/apache-maven-*-bin.zip
+
+*.class
+*.log
+
+.idea/
+*.iml
+.vscode/

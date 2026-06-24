@@ -1,0 +1,16 @@
+spring:
+  application:
+    name: campusgo-server
+  profiles:
+    active: dev
+
+server:
+  port: 8080
+
+jwt:
+  secret: ${JWT_SECRET:}
+  expiration: ${JWT_EXPIRATION:7200000}
+
+checkin:
+  early-minutes: ${CHECKIN_EARLY_MINUTES:60}
+  late-minutes: ${CHECKIN_LATE_MINUTES:30}

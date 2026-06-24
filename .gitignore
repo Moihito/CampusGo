@@ -1,0 +1,29 @@
+# Backend build and local configuration
+campusgo-server/target/
+campusgo-server/.idea/
+campusgo-server/*.iml
+campusgo-server/src/main/resources/application-dev.yml
+campusgo-server/src/main/resources/application-local.yml
+campusgo-server/*.log
+
+# Frontend dependencies, builds, and local env files
+campusgo-web/node_modules/
+campusgo-web/dist/
+campusgo-web/.env.local
+campusgo-web/.env.production.local
+campusgo-web/.env.*.local
+campusgo-web/.idea/
+
+# Root local env files
+.env
+.env.local
+.env.*.local
+
+# Common local files
+.idea/
+.vscode/
+*.log
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

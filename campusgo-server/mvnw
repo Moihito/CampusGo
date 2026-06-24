@@ -1,0 +1,38 @@
+#!/bin/sh
+set -e
+
+BASEDIR="$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)"
+WRAPPER_PROPERTIES="$BASEDIR/.mvn/wrapper/maven-wrapper.properties"
+MAVEN_VERSION="3.9.9"
+MAVEN_DIR="apache-maven-$MAVEN_VERSION"
+MVNW_CACHE="${HOME:-$BASEDIR}/.m2/wrapper/dists"
+MVNW_HOME="$MVNW_CACHE/$MAVEN_DIR"
+
+if [ ! -f "$WRAPPER_PROPERTIES" ]; then
+  echo "Maven wrapper properties not found: $WRAPPER_PROPERTIES" >&2
+  exit 1
+fi
+
+DISTRIBUTION_URL="$(sed -n 's/^distributionUrl=//p' "$WRAPPER_PROPERTIES" | head -n 1)"
+if [ -z "$DISTRIBUTION_URL" ]; then
+  echo "distributionUrl is missing in $WRAPPER_PROPERTIES" >&2
+  exit 1
+fi
+
+if [ ! -x "$MVNW_HOME/bin/mvn" ]; then
+  echo "Downloading Maven $MAVEN_VERSION..."
+  mkdir -p "$MVNW_CACHE"
+  ZIP_FILE="${TMPDIR:-/tmp}/apache-maven-$MAVEN_VERSION-bin.zip"
+  if command -v curl >/dev/null 2>&1; then
+    curl -fsSL "$DISTRIBUTION_URL" -o "$ZIP_FILE"
+  elif command -v wget >/dev/null 2>&1; then
+    wget -q "$DISTRIBUTION_URL" -O "$ZIP_FILE"
+  else
+    echo "curl or wget is required to download Maven." >&2
+    exit 1
+  fi
+  unzip -q -o "$ZIP_FILE" -d "$MVNW_CACHE"
+  rm -f "$ZIP_FILE"
+fi
+
+exec "$MVNW_HOME/bin/mvn" "$@"

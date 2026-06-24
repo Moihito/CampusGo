@@ -1,0 +1,7 @@
+target/
+.idea/
+*.iml
+*.log
+src/main/resources/application-dev.yml
+src/main/resources/application-local.yml
+.mvn/wrapper/dists/
